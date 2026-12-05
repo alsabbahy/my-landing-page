@@ -1,377 +1,379 @@
-// Third-party imports
-import {
-  AcademicCapIcon,
-  ArrowDownTrayIcon,
-  BuildingOffice2Icon,
-  CalendarIcon,
-  FlagIcon,
-  HeartIcon,
-  MapIcon,
-  SparklesIcon,
-} from '@heroicons/react/24/outline';
-
-// Local component imports
 import GithubIcon from '../components/Icon/GithubIcon';
 import LinkedInIcon from '../components/Icon/LinkedInIcon';
 import StackOverflowIcon from '../components/Icon/StackOverflowIcon';
-// Image imports
-import heroImage from '../images/header-background.webp';
-import porfolioImage1 from '../images/portfolio/portfolio-1.jpg';
-import porfolioImage2 from '../images/portfolio/portfolio-2.jpg';
-import porfolioImage3 from '../images/portfolio/portfolio-3.jpg';
-import porfolioImage4 from '../images/portfolio/portfolio-4.jpg';
-import porfolioImage5 from '../images/portfolio/portfolio-5.jpg';
-import profilepic from '../images/profilepic-2.png';
-import testimonialImage from '../images/testimonial.webp';
-// Type imports
-import {
-  About,
-  ContactSection,
-  ContactType,
-  Hero,
-  HomepageMeta,
-  PortfolioItem,
-  SkillGroup,
-  Social,
-  TestimonialSection,
-  TimelineItem,
-} from './dataDef';
+import {Credential, HomepageMeta, SkillGroup, Social, Span, Testimonial} from './dataDef';
 
 /**
- * Page meta data
+ * Content source: Staff-Agentic-Ahmed-Alsabbahy.pdf (also served at /assets/resume.pdf).
+ * Site contact stays ahmed@alsabbahy.com with no phone number; the PDF keeps its own contact block.
  */
+
+export const EMAIL = 'ahmed@alsabbahy.com';
+export const RESUME_URL = '/assets/resume.pdf';
+export const CALENDLY_URL = 'https://calendly.com/ahmed-alsabbahy/free-discussion-meeting';
+
 export const homePageMeta: HomepageMeta = {
-  title: 'Ahmed Alsabbahy — Senior Backend Engineer',
+  title: 'Ahmed Alsabbahy, Senior Fullstack Engineer',
   description:
-    'Senior Backend Engineer designing distributed systems and AI-driven platforms. Currently at Netguru; Owner of Alsabbahy Technology.',
+    'Senior fullstack engineer working at staff-level scope across Node.js, TypeScript, Python, and agentic AI systems. Remote from Giza, Egypt.',
   ogImageUrl: 'https://ahmed.alsabbahy.com/sabbahy.png',
   twitterCardType: 'summary_large_image',
-  twitterTitle: 'Ahmed Alsabbahy — Senior Backend Engineer',
+  twitterTitle: 'Ahmed Alsabbahy, Senior Fullstack Engineer',
   twitterUrl: 'https://ahmed.alsabbahy.com',
   twitterDescription:
-    'Senior Backend Engineer with deep expertise in Node.js/NestJS, FastAPI, PostgreSQL, and AWS. Building high-performance backends and AI-driven platforms.',
+    'Payments, observability, and production AI: 8+ years building and running business-critical systems in Node.js/TypeScript, Python, and React.',
   twitterImageUrl: 'https://ahmed.alsabbahy.com/sabbahy.png',
 };
 
-/**
- * Section definition
- */
 export const SectionId = {
-  Hero: 'hero',
+  Ask: 'ask',
+  Trace: 'trace',
+  Skills: 'skills',
   About: 'about',
   Contact: 'contact',
-  Portfolio: 'portfolio',
-  Resume: 'resume',
-  Skills: 'skills',
-  Stats: 'stats',
-  Testimonials: 'testimonials',
 } as const;
 
 export type SectionId = (typeof SectionId)[keyof typeof SectionId];
 
-/**
- * Hero section
- */
-export const heroData: Hero = {
-  imageSrc: heroImage,
-  name: `I'm Ahmed Alsabbahy.`,
-  description: (
-    <>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I&apos;m an Egyptian <strong className="text-stone-100">Senior Backend Engineer</strong> focused on{' '}
-        <strong className="text-stone-100">distributed systems</strong> and{' '}
-        <strong className="text-stone-100">AI-driven platforms</strong>, currently at{' '}
-        <strong className="text-stone-100">Netguru</strong> (DigitalZone Iraq engagement).
-      </p>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I also own <strong className="text-stone-100">Alsabbahy Technology</strong>, shipping product and platform work
-        alongside my primary engineering role. Outside work you&apos;ll find me in the{' '}
-        <strong className="text-stone-100">gym</strong>, with family, or digging into new tech.
-      </p>
-    </>
-  ),
-  actions: [
-    {
-      href: '/assets/resume.pdf',
-      text: 'Resume',
-      primary: true,
-      Icon: ArrowDownTrayIcon,
-    },
-    {
-      href: 'https://calendly.com/ahmed-alsabbahy/free-discussion-meeting',
-      text: 'Schedule a 30 min meeting',
-      primary: true,
-      Icon: CalendarIcon,
-    },
-    {
-      href: `#${SectionId.Contact}`,
-      text: 'Contact',
-      primary: false,
-    },
-  ],
-};
+export const navSections: {id: SectionId; label: string}[] = [
+  {id: SectionId.Trace, label: 'Career trace'},
+  {id: SectionId.Skills, label: 'Skills'},
+  {id: SectionId.About, label: 'About'},
+  {id: SectionId.Contact, label: 'Contact'},
+];
 
-/**
- * About section
- */
-export const aboutData: About = {
-  profileImageSrc: profilepic,
-  description: `Senior Backend Engineer with 8+ years designing and scaling high-performance backend systems and APIs. Deep expertise in Python, Node.js/NestJS, FastAPI, PostgreSQL, and AWS, with a strong track record in microservices, observability (LGTM), AI/LLM pipelines, and CI/CD. Owns services end-to-end — architecture through production — in startup and high-autonomy environments. Passionate about clean architecture, system reliability, and mentoring engineering teams. Concurrently Owner at Alsabbahy Technology.`,
-  aboutItems: [
-    {label: 'Location', text: 'Giza, Egypt · Open to Remote / GMT+3', Icon: MapIcon},
-    {label: 'Nationality', text: 'Egyptian', Icon: FlagIcon},
-    {label: 'Interests', text: 'Family, Tech, Clean architecture', Icon: SparklesIcon},
-    {label: 'Study', text: 'Modern Academy Maadi — Electrical & Electronics Engineering', Icon: AcademicCapIcon},
-    {
-      label: 'Employment',
-      text: 'Netguru (primary); Alsabbahy Technology (Owner, concurrent)',
-      Icon: BuildingOffice2Icon,
-    },
-    {label: 'Hobbies', text: 'Gym, Reading, Cooking, Traveling', Icon: HeartIcon},
-  ],
-};
+export const tagline =
+  'Senior fullstack engineer at staff-level scope, working in Node.js, TypeScript, Python, and agentic AI systems.';
 
-/**
- * Skills section — aligned to my-cv Core Skills rows
- */
-export const skills: SkillGroup[] = [
+export const summary = [
+  "For 8+ years I've built and run business-critical systems in Node.js/TypeScript, Python, and React.",
+  'Most recently I owned orders, checkout, payments, and partner APIs on a live multi-tenant commerce platform (dozens of merchants, 10K+ orders a day), plus the LGTM/OpenTelemetry stack that cut incident diagnosis from hours to minutes. I also ship production AI: a Whisper ASR + LLM medical-notes pipeline and agentic n8n automations with human review.',
+];
+
+export const skillGroups: SkillGroup[] = [
+  {name: 'Core backend', skills: ['Node.js', 'TypeScript', 'NestJS', 'Express', 'Python', 'FastAPI', 'Django']},
   {
-    name: 'Spoken languages',
+    name: 'AI and agentic',
     skills: [
-      {name: 'Arabic (Native)', level: 10},
-      {name: 'English (Fluent)', level: 9},
+      'LLM pipelines',
+      'Prompt orchestration',
+      'Whisper ASR',
+      'Agentic automation (n8n, human-in-the-loop)',
+      'MCP tool integrations',
+      'Claude / Cursor / Copilot workflows',
+      'Eval-minded iteration',
     ],
   },
   {
-    name: 'Backend',
+    name: 'Architecture',
     skills: [
-      {name: 'Node.js / NestJS', level: 9},
-      {name: 'Python / FastAPI', level: 9},
-      {name: 'TypeScript', level: 8},
-      {name: 'Django / Express', level: 7},
+      'Microservices',
+      'Event-driven (Kafka / BullMQ)',
+      'Clean Architecture',
+      'DDD',
+      'REST',
+      'GraphQL',
+      'gRPC',
+      'WebSockets',
+      'TDD',
     ],
   },
+  {name: 'Data', skills: ['PostgreSQL', 'Prisma', 'SQLAlchemy', 'Drizzle', 'Redis', 'MongoDB', 'DynamoDB']},
   {
-    name: 'Architecture & data',
-    skills: [
-      {name: 'Microservices / DDD', level: 8},
-      {name: 'PostgreSQL / Prisma', level: 9},
-      {name: 'Redis / BullMQ', level: 8},
-      {name: 'Event-driven / AI pipelines', level: 8},
-    ],
+    name: 'DevOps and infra',
+    skills: ['Kubernetes', 'Terraform', 'Docker', 'AWS', 'CI/CD', 'Feature-flagged rollouts'],
   },
   {
-    name: 'Cloud, DevOps & observability',
+    name: 'Frontend',
+    skills: ['React', 'Next.js', 'Redux', 'TanStack Router/Query', 'Dashboards and admin UIs'],
+  },
+  {
+    name: 'Observability',
     skills: [
-      {name: 'AWS', level: 8},
-      {name: 'Docker / CI/CD', level: 8},
-      {name: 'OpenTelemetry / LGTM', level: 8},
-      {name: 'React / Next.js', level: 7},
+      'LGTM (Loki, Grafana, Tempo, Mimir)',
+      'OpenTelemetry',
+      'Fluent Bit',
+      'Correlation IDs',
+      'Production alerting',
+      'MTTR reduction',
     ],
   },
 ];
 
-/**
- * Portfolio section — curated flagships from my-cv
- */
-export const portfolioItems: PortfolioItem[] = [
+export const spans: Span[] = [
   {
-    title: 'ChartiAI — Medical AI Note Platform',
-    description:
-      'Founding / product engineering: Whisper ASR + LLM SOAP-note pipeline, clinician + admin (RBAC, plans, Stripe), FastAPI/React stack.',
-    image: porfolioImage1,
-  },
-  {
-    title: 'Khuta — Multi-tenant Logistics (KSA)',
-    description:
-      'Full-stack platform: Next.js 15 + NestJS 11 monorepo for shipments, fleet, and real-time driver tracking on Supabase/Drizzle.',
-    image: porfolioImage2,
-  },
-  {
-    title: 'ABMFY — LinkedIn & Email Outreach Automation',
-    description:
-      'Backend architect: multi-tenant NestJS campaigns, BullMQ workers, enrichment, rate limits, quiet hours, and OTEL/LGTM observability.',
-    image: porfolioImage3,
-  },
-  {
-    title: 'Zillog (LogZilla) — Observability SaaS',
-    description:
-      'Founder / architect: NestJS + Next.js multi-tenant logging SaaS on Loki/Grafana with JWT tenant context and PayPal billing.',
-    image: porfolioImage4,
-  },
-  {
-    title: 'n8n Lead-Gen & Outreach System',
-    description:
-      'Self-hosted n8n + Postgres pipelines (web/Reddit → LLM qualify → outreach drafts) with a Next.js approve/reject dashboard.',
-    image: porfolioImage5,
-  },
-];
-
-/**
- * Resume section
- */
-export const education: TimelineItem[] = [
-  {
-    date: '2013 – 2018',
-    location: 'Modern Academy Maadi, Cairo',
-    title: 'B.Sc. Electrical & Electronics Engineering — Computer Engineering',
-    content: <p>Undergraduate foundation in electrical and computer engineering.</p>,
-  },
-  {
-    date: '2024',
-    location: 'ALX Africa',
-    title: 'ALX AI Career Essentials',
-    content: <p>AI fundamentals and applied AI career essentials.</p>,
-  },
-  {
-    date: '2022',
-    location: 'Udacity',
-    title: 'Advanced Cloud Developer Nanodegree',
-    content: <p>AWS-focused fullstack and DevOps cloud development projects.</p>,
-  },
-  {
-    date: 'LinkedIn Learning',
-    location: 'LinkedIn',
-    title: 'Building RESTful APIs with Node.js & Express',
-    content: <p>API design and Node/Express REST fundamentals.</p>,
-  },
-];
-
-export const experience: TimelineItem[] = [
-  {
-    date: 'Apr 2025 – Present',
-    location: 'Netguru · Remote — Primary employment',
+    id: 'netguru',
+    kind: 'role',
     title: 'Senior Software Engineer',
-    content: (
-      <p>
-        B2B contractor for DigitalZone Iraq as Senior Backend Engineer (Node.js/NestJS) on a multi-tenant e-commerce
-        platform (consumer, merchant, dashboard APIs). Owned Checkout.com Flow payment sessions (tokenization, 3DS,
-        webhooks, abandoned-session processors). Built NestJS modules on Prisma/PostgreSQL with BullMQ, Redis, Cognito,
-        and OpenTelemetry; mentor teammates and translate product requirements into technical plans.
-      </p>
-    ),
+    org: 'Netguru',
+    period: 'Apr 2025 – Present',
+    start: '2025-04',
+    end: null,
+    location: 'Remote, B2B cooperation agreement',
+    note: 'Client engagement: DigitalZone (Iraq), Apr 2025 – Jul 2026. The agreement remains in place with no active client since.',
+    bullets: [
+      'Owned production NestJS/TypeScript microservices for a multi-tenant commerce platform serving dozens of merchants at 10K+ orders a day: consumer, merchant, and dashboard APIs across catalog, checkout, and order flows.',
+      'Took Checkout.com payments live end to end and operated the order and payment pipelines on Prisma/PostgreSQL + BullMQ/Redis: payment sessions, signed webhooks, abandoned-session processors, and payment-method routing under live traffic.',
+      'Built and maintained partner API integrations and internal operational surfaces; delivered roadmap features with Product through SRS, technical plans, code review, and mentoring, working daily in Claude/Cursor agentic coding workflows.',
+      'Owned the LGTM observability stack end to end (Loki, Grafana, Tempo, Mimir): OTel Collector + Fluent Bit, Winston structured logging with correlation IDs, and business span processors (orderId, variantId, user context), cutting incident diagnosis from hours to minutes on ECS production services.',
+    ],
+    tags: [
+      'Node.js',
+      'TypeScript',
+      'NestJS',
+      'Microservices',
+      'Event-driven (Kafka / BullMQ)',
+      'PostgreSQL',
+      'Prisma',
+      'Redis',
+      'AWS',
+      'Claude / Cursor / Copilot workflows',
+      'LGTM (Loki, Grafana, Tempo, Mimir)',
+      'OpenTelemetry',
+      'Fluent Bit',
+      'Correlation IDs',
+      'MTTR reduction',
+    ],
   },
   {
-    date: 'Apr 2025 – Present',
-    location: 'Alsabbahy Technology · Concurrent ownership',
-    title: 'Owner',
-    content: (
-      <p>
-        Own Alsabbahy Technology alongside primary employment — founding and product/platform engineering across
-        ChartiAI, Khuta, ABMFY, Zillog, and automation systems. Focus on clean architecture, reliability, and shipping
-        AI- and ops-heavy products in high-autonomy environments.
-      </p>
-    ),
-  },
-  {
-    date: 'Nov 2023 – Oct 2025',
-    location: 'LXT · Egypt (Remote)',
+    id: 'lxt',
+    kind: 'role',
     title: 'Senior Backend Engineer',
-    content: (
-      <p>
-        Led end-to-end backend product delivery while keeping systems stable and scalable. Architected REST APIs and
-        microservices with clean-architecture principles and TDD. Drove observability (structured logging, correlation
-        IDs, tracing) and mentored juniors via 1:1s, PR reviews, and knowledge-sharing with Product.
-      </p>
-    ),
+    org: 'LXT',
+    period: 'Nov 2023 – Oct 2025',
+    start: '2023-11',
+    end: '2025-10',
+    location: 'Egypt, remote',
+    note: 'AI training-data company.',
+    bullets: [
+      'Led end-to-end design and delivery of backend products powering AI training-data workflows, across Python and Node services used by internal teams and enterprise clients; improved throughput and latency of core APIs while keeping production stable.',
+      'Architected REST microservices with clean architecture, TDD, and integration testing; owned estimations and architectural decisions with Product, tightening delivery cycles.',
+      'Championed observability (structured logging, correlation IDs, distributed tracing), cutting operational bottlenecks and MTTR across services.',
+      'Mentored juniors through 1:1s, PR reviews, and knowledge-sharing; set delivery standards for remote teams.',
+    ],
+    tags: [
+      'Python',
+      'Node.js',
+      'REST',
+      'Microservices',
+      'Clean Architecture',
+      'TDD',
+      'Correlation IDs',
+      'MTTR reduction',
+    ],
   },
   {
-    date: 'Jul 2023 – Oct 2023',
-    location: 'Sword Software Solutions · Egypt',
+    id: 'sword',
+    kind: 'role',
     title: 'Senior Fullstack Developer',
-    content: (
-      <p>
-        Designed REST APIs (Django/Node) for internal and partner consumption; modernized legacy React modules.
-        Integrated DataDog for request logging; participated in architecture and API design with stakeholders.
-      </p>
-    ),
+    org: 'Sword Software Solutions',
+    period: 'Jul 2023 – Oct 2023',
+    start: '2023-07',
+    end: '2023-10',
+    location: 'Egypt',
+    bullets: [
+      'Designed RESTful APIs (Django/Node) for internal and partner consumption; modernized legacy React modules used as internal and product tooling.',
+      'Integrated DataDog for server-side request logging; took part in architecture and API design with stakeholders.',
+    ],
+    tags: ['Django', 'Node.js', 'REST', 'React'],
   },
   {
-    date: 'Feb 2022 – Jul 2023',
-    location: 'Amjaad Technology · Cairo, Egypt',
+    id: 'amjaad',
+    kind: 'role',
     title: 'Backend Engineer',
-    content: (
-      <p>
-        Reduced API latency by ~33% rewriting critical services in Node.js; migrated auth to JWT + 2FA. Built NestJS
-        microservices for Payments and Notifications; integrated Paymob and Fawry. Acting Senior from Feb 2023 —
-        mentoring, reviews, and Agile practices.
-      </p>
-    ),
+    org: 'Amjaad Technology',
+    period: 'Feb 2022 – Jul 2023',
+    start: '2022-02',
+    end: '2023-07',
+    location: 'Cairo, Egypt',
+    bullets: [
+      'Reduced API latency by 33% by rewriting critical services in Node.js; migrated auth to JWT + 2FA.',
+      'Built NestJS microservices for Payments and Notifications; integrated Paymob and Fawry (POS and online) on live commerce flows.',
+      'Acting Senior from Feb 2023: monthly 1:1s, code reviews, and mentoring; Agile practices improved productivity by about 20%.',
+    ],
+    tags: ['Node.js', 'NestJS', 'Microservices'],
   },
   {
-    date: 'Jan 2021 – Feb 2022',
-    location: 'Symbios Consulting · Cairo, Egypt',
+    id: 'symbios',
+    kind: 'role',
     title: 'Software Engineer',
-    content: (
-      <p>
-        Built full-stack MERN/Django apps; delivered RPA for SIDC invoicing and an Azure ML audio filter service (React
-        + Django). Technology consulting for client integrations.
-      </p>
-    ),
+    org: 'Symbios Consulting',
+    period: 'Jan 2021 – Feb 2022',
+    start: '2021-01',
+    end: '2022-02',
+    bullets: [
+      'Built full-stack MERN/Django apps and internal automation (RPA invoicing, an Azure ML audio service) with CI/CD on Heroku.',
+    ],
+    tags: ['MongoDB', 'Express', 'React', 'Node.js', 'Django', 'CI/CD'],
   },
   {
-    date: 'Aug 2020 – Dec 2020',
-    location: 'Override · Cairo, Egypt',
-    title: 'Backend Developer',
-    content: (
-      <p>
-        Built NestJS/Node REST backends for hiring, delivery, e-learning, and e-commerce products; integrated PayPal.
-      </p>
-    ),
+    id: 'override',
+    kind: 'role',
+    title: 'Backend Engineer',
+    org: 'Override eg',
+    period: 'Aug 2020 – Dec 2020',
+    start: '2020-08',
+    end: '2020-12',
+    location: 'Cairo, Egypt',
+    bullets: [
+      'Built NestJS/Node REST backends for hiring, delivery, e-learning, and e-commerce products; integrated PayPal across production apps.',
+    ],
+    tags: ['NestJS', 'Node.js', 'REST'],
+  },
+  {
+    id: 'chartiai',
+    kind: 'project',
+    title: 'ChartiAI',
+    org: 'Medical AI note platform',
+    period: '2024 – Present',
+    start: '2024-01',
+    end: null,
+    note: 'Contract product engineering on a client-owned product, built for the physician founder who owns it.',
+    bullets: [
+      'Built production AI workflows: Whisper ASR + LLM summarization for automated clinical SOAP notes, with prompt orchestration and cost-aware inference.',
+      'Delivered the clinician platform and admin tooling (RBAC, plans, Stripe) in React/TypeScript on FastAPI/PostgreSQL, treating AI features as product with iteration loops and guardrails.',
+    ],
+    tags: [
+      'Whisper ASR',
+      'LLM pipelines',
+      'Prompt orchestration',
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'React',
+      'TypeScript',
+      'Dashboards and admin UIs',
+    ],
+  },
+  {
+    id: 'n8n',
+    kind: 'project',
+    title: 'n8n Lead-Gen',
+    org: 'Agentic automation system',
+    period: '2026',
+    start: '2026-01',
+    end: '2026-12',
+    bullets: [
+      'Designed agentic pipelines (ingest, LLM qualification, prioritized outreach drafts) with eval-friendly human-in-the-loop approve and reject.',
+      'Self-hosted n8n + PostgreSQL + a Next.js dashboard, composing tools and workflows in the style of MCP agent stacks.',
+    ],
+    tags: [
+      'Agentic automation (n8n, human-in-the-loop)',
+      'LLM pipelines',
+      'Eval-minded iteration',
+      'PostgreSQL',
+      'Next.js',
+      'Dashboards and admin UIs',
+    ],
+  },
+  {
+    id: 'khuta',
+    kind: 'project',
+    title: 'Khuta',
+    org: 'Multi-tenant logistics and inventory platform (KSA)',
+    period: '2025 – Present',
+    start: '2025-01',
+    end: null,
+    bullets: [
+      'Architected a pnpm monorepo: Next.js 15 (React 19) + NestJS 11 for shipments, fleet, and real-time driver and inventory workflows on Supabase/PostgreSQL with Drizzle ORM, TypeScript end to end.',
+    ],
+    tags: ['Next.js', 'React', 'NestJS', 'TypeScript', 'PostgreSQL', 'Drizzle'],
+  },
+  {
+    id: 'abmfy',
+    kind: 'project',
+    title: 'ABMFY',
+    org: 'Event-driven multi-tenant backend',
+    period: '2025 – Present',
+    start: '2025-01',
+    end: null,
+    bullets: [
+      'Designed a NestJS/TypeScript platform with BullMQ workers, Prisma/PostgreSQL, Redis, webhooks, and Socket.IO live updates; observability-first (OTel + LGTM) with rate limits, quiet hours, and audit trails.',
+    ],
+    tags: [
+      'NestJS',
+      'TypeScript',
+      'Event-driven (Kafka / BullMQ)',
+      'Prisma',
+      'PostgreSQL',
+      'Redis',
+      'WebSockets',
+      'OpenTelemetry',
+      'LGTM (Loki, Grafana, Tempo, Mimir)',
+    ],
+  },
+  {
+    id: 'zillog',
+    kind: 'project',
+    title: 'Zillog',
+    org: 'Multi-tenant observability SaaS',
+    period: '2025',
+    start: '2025-01',
+    end: '2025-12',
+    note: 'Founder and architect.',
+    bullets: ['Designed a NestJS/Next.js + LGTM platform with tenant-isolated logs, usage metering, and billing.'],
+    tags: ['NestJS', 'Next.js', 'LGTM (Loki, Grafana, Tempo, Mimir)'],
+  },
+  {
+    id: 'vors',
+    kind: 'project',
+    title: 'VORS.AI',
+    org: 'Conversational AI for civil and construction scope',
+    period: '2023 – 2024',
+    start: '2023-01',
+    end: '2024-12',
+    note: 'Freelance.',
+    bullets: [
+      'Built NestJS + React conversational AI for variation orders and civil-engineering scope questions; shipped the dashboard and backend with structured AI responses.',
+    ],
+    tags: ['NestJS', 'React', 'LLM pipelines', 'Dashboards and admin UIs'],
+  },
+  {
+    id: 'icarica',
+    kind: 'project',
+    title: 'iCarica',
+    org: 'EV charging microservices (OCPI)',
+    period: 'Sep 2022 – Jan 2023',
+    start: '2022-09',
+    end: '2023-01',
+    bullets: [
+      'Built an OCPI protocol server and REST microservices on AWS/PostgreSQL; +40% performance and −50% response time after a production refactor.',
+    ],
+    tags: ['AWS', 'PostgreSQL', 'REST', 'Microservices'],
   },
 ];
 
-/**
- * Testimonial section — Aly Abdelrahman LinkedIn recommendation
- */
-export const testimonial: TestimonialSection = {
-  imageSrc: testimonialImage,
-  testimonials: [
-    {
-      name: 'Aly Abdelrahman',
-      text: 'Ahmed is a great team leader with a lot of software & hardware skills which allow him to be an effective team member also with a lot of soft skills he makes any project organized and good planned',
-      image:
-        'https://media.licdn.com/dms/image/v2/D5603AQEp623K8T2Puw/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1713224286571?e=2147483647&v=beta',
-    },
-  ],
+export const credentials: Credential[] = [
+  {
+    title: 'B.Sc. Electrical & Electronics Engineering, Computer Engineering',
+    issuer: 'Modern Academy Maadi, Cairo',
+    year: '2018',
+  },
+  {title: 'ALX AI Career Essentials', issuer: 'ALX Africa', year: '2024'},
+  {title: 'Advanced Cloud Developer Nanodegree', issuer: 'Udacity', year: '2022'},
+  {title: 'Building RESTful APIs with Node.js & Express', issuer: 'LinkedIn', year: '2022'},
+];
+
+export const workingFacts: {label: string; text: string}[] = [
+  {label: 'Based in', text: 'Giza, Egypt'},
+  {label: 'Works', text: '100% remote, Africa/Cairo (UTC+2/+3) with flexible overlap'},
+  {label: 'Languages', text: 'Arabic (native), English (advanced, written and spoken)'},
+];
+
+export const testimonial: Testimonial = {
+  name: 'Aly Abdelrahman',
+  text: 'Ahmed is a great team leader with a lot of software & hardware skills which allow him to be an effective team member also with a lot of soft skills he makes any project organized and good planned',
 };
 
-/**
- * Contact section
- */
-export const contact: ContactSection = {
-  headerText: 'Get in touch.',
-  description:
-    'The fastest way to reach me is email. For a live conversation, use the Schedule CTA above or connect on LinkedIn or GitHub.',
-  items: [
-    {
-      type: ContactType.Email,
-      text: 'ahmed@alsabbahy.com',
-      href: 'mailto:ahmed@alsabbahy.com',
-    },
-    {
-      type: ContactType.Location,
-      text: 'Giza, Egypt',
-      href: 'https://www.google.com/maps/place/Giza,+Egypt',
-    },
-    {
-      type: ContactType.LinkedIn,
-      text: 'ahmedmostafaalsabbahy',
-      href: 'https://www.linkedin.com/in/ahmedmostafaalsabbahy/',
-    },
-    {
-      type: ContactType.Github,
-      text: 'alsabbahy',
-      href: 'https://github.com/alsabbahy',
-    },
-  ],
-};
-
-/**
- * Social items
- */
 export const socialLinks: Social[] = [
-  {label: 'Github', Icon: GithubIcon, href: 'https://github.com/alsabbahy'},
-  {label: 'Stack Overflow', Icon: StackOverflowIcon, href: 'https://stackoverflow.com/users/13487030/ahmed-alsabbahy'},
   {label: 'LinkedIn', Icon: LinkedInIcon, href: 'https://www.linkedin.com/in/ahmedmostafaalsabbahy/'},
+  {label: 'GitHub', Icon: GithubIcon, href: 'https://github.com/alsabbahy'},
+  {label: 'Stack Overflow', Icon: StackOverflowIcon, href: 'https://stackoverflow.com/users/13487030/ahmed-alsabbahy'},
+];
+
+export const askPresets: {label: string; query: string}[] = [
+  {label: 'What is he working on now?', query: 'present'},
+  {label: 'Payments in production', query: 'payments checkout paymob fawry paypal stripe'},
+  {label: 'Shipped AI and agents', query: 'llm whisper agentic'},
+  {label: 'Observability and incidents', query: 'observability lgtm tracing mttr'},
 ];

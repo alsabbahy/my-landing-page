@@ -1,5 +1,4 @@
-import {StaticImageData} from 'next/image';
-import {FC, ForwardRefExoticComponent, SVGProps} from 'react';
+import {FC} from 'react';
 
 import {IconProps} from '../components/Icon/Icon';
 
@@ -18,132 +17,43 @@ export interface HomepageMeta {
 }
 
 /**
- * Hero section
+ * One bar in the career trace. Roles are employment; projects are part-time side work.
+ * Dates are `YYYY-MM`; `end: null` means the span is still running.
  */
-export interface Hero {
-  imageSrc: string;
-  name: string;
-  description: JSX.Element;
-  actions: HeroActionItem[];
-}
+export type SpanKind = 'role' | 'project';
 
-interface HeroActionItem {
-  href: string;
-  text: string;
-  primary?: boolean;
-  Icon?: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
-}
-
-/**
- * About section
- */
-export interface About {
-  profileImageSrc?: string;
-  description: string;
-  aboutItems: AboutItem[];
-}
-
-export interface AboutItem {
-  label: string;
-  text: string;
-  Icon?: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
-}
-
-/**
- * Stat section
- */
-export interface Stat {
+export interface Span {
+  id: string;
+  kind: SpanKind;
   title: string;
-  value: number;
-  Icon?: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
-}
-
-/**
- * Skills section
- */
-
-export interface Skill {
-  name: string;
-  level: number;
-  max?: number;
+  org: string;
+  /** Period exactly as the CV words it, shown to visitors. */
+  period: string;
+  start: string;
+  end: string | null;
+  location?: string;
+  note?: string;
+  bullets: string[];
+  /** Skill names (must match `skillGroups` entries) this span used. */
+  tags: string[];
 }
 
 export interface SkillGroup {
   name: string;
-  skills: Skill[];
+  skills: string[];
 }
 
-/**
- * Portfolio section
- */
-export interface PortfolioItem {
+export interface Credential {
   title: string;
-  description: string;
-  /** Real project destination; omit when there is no public URL (no template hosts). */
-  url?: string;
-  image: string | StaticImageData;
-}
-
-/**
- * Resume section
- */
-export interface TimelineItem {
-  date: string;
-  location: string;
-  title: string;
-  content: JSX.Element;
-}
-
-/**
- * Testimonial section
- */
-export interface TestimonialSection {
-  imageSrc?: string | StaticImageData;
-  testimonials: Testimonial[];
+  issuer: string;
+  year: string;
 }
 
 export interface Testimonial {
-  image?: string;
   name: string;
   text: string;
 }
 
-/**
- * Contact section
- */
-export interface ContactSection {
-  headerText?: string;
-  description: string;
-  items: ContactItem[];
-}
-
-export const ContactType = {
-  Email: 'Email',
-  Phone: 'Phone',
-  Location: 'Location',
-  Github: 'Github',
-  LinkedIn: 'LinkedIn',
-  Facebook: 'Facebook',
-  Twitter: 'Twitter',
-  Instagram: 'Instagram',
-} as const;
-
-export type ContactType = (typeof ContactType)[keyof typeof ContactType];
-
-export interface ContactItem {
-  type: ContactType;
-  text: string;
-  href?: string;
-}
-
-export interface ContactValue {
-  Icon: FC<IconProps> | ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
-  srLabel: string;
-}
-
-/**
- * Social items
- */
 export interface Social {
   label: string;
   Icon: FC<IconProps>;

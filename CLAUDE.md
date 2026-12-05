@@ -14,17 +14,19 @@ Yarn Berry (`.yarnrc.yml`, `nodeLinker: node-modules`); scripts call tools via `
 - `yarn lint` — Prettier `--write` then ESLint `--fix --max-warnings=0` over `src/` (rewrites files)
 - `yarn sitemap` — `next-sitemap` (generates sitemap + robots.txt for `ahmed.alsabbahy.com`)
 
-There is no test suite.
+There is no test suite. The résumé search has one self-check: `node --experimental-strip-types scripts/ask.check.ts` (Node 22+).
 
 ## Architecture
 
-- **All content lives in `src/data/data.tsx`**, typed by `src/data/dataDef.ts`. Section components in `src/components/Sections/` are presentational and import their data directly from there. Content edits almost never need component changes.
-- `src/pages/index.tsx` composes the page from section components in order. `Header` is loaded with `dynamic(..., {ssr: false})` because it uses `IntersectionObserver` (`src/hooks/useNavObserver.tsx`) to highlight the active nav item.
-- `SectionId` (in `data.tsx`) is the single source of section anchor IDs; `Section` (`components/Layout/Section.tsx`) renders `id={sectionId}` and nav links target `#<id>`.
-- Testimonials are gated on data: `Testimonials` returns `null` and `Header` drops the nav entry when `testimonial.testimonials` is empty. Remove a section by emptying its data, not by deleting components.
+Single-page "agentic console" design: petrol background, amber = employment, lilac = side projects, coral = still running. Fonts are Martian Mono (headings, console, `font-stretch` 75–112.5% used deliberately) and Instrument Sans (prose), loaded with `next/font` in `_app.tsx` and exposed as `--font-mono`/`--font-sans` on `:root` so portalled dialogs get them. Colour tokens live in `tailwind.config.js`.
+
+- **All content lives in `src/data/data.tsx`**, typed by `src/data/dataDef.ts`. The core type is `Span`: every role and side project is one span (`kind: 'role' | 'project'`, `start`/`end` as `YYYY-MM`, `end: null` = running, `period` = the CV's own wording). Span `tags` must exactly match strings in `skillGroups`; that link drives skill counts, trace highlighting, and search.
+- `src/components/SiteState.tsx` is a context shared by all sections: selected span, active skill, palette open state, toast, `copyEmail`, and the global ⌘K/Ctrl+K listener. Cross-section interactions (console hit → trace, skill → trace highlight, palette → anything) go through it.
+- Sections (`components/Sections/`): `Hero` (includes the "ask the résumé" console, which runs `src/lib/ask.ts` keyword search over `spans`; no model or network), `Trace` (waterfall timeline + span detail; exports `TagButton`), `Skills`, `About`, `Contact`, `TopBar`. `components/CommandPalette.tsx` is a Headless UI `Dialog` + `Combobox`.
+- The trace renders with the latest end date in the data on the server and swaps in the real current month after mount, to avoid hydration mismatches.
 - SEO/OG/Twitter meta is built in `components/Layout/Page.tsx` from `homePageMeta`; the canonical origin is hard-coded there (`SITE_ORIGIN`) and in `next-sitemap.js`.
-- Images are imported statically from `src/images/` (Next image optimization via `sharp`). Static downloads live in `public/assets/` — the Resume CTA points to `/assets/resume.pdf`.
-- `next.config.js`: `pageExtensions` is `tsx|mdx|ts` only; remote images allowed only from Unsplash hosts.
+- The CV download is `public/assets/resume.pdf` (`RESUME_URL`).
+- `next.config.js`: `pageExtensions` is `tsx|mdx|ts` only.
 
 ## Conventions enforced by lint
 
@@ -35,9 +37,7 @@ There is no test suite.
 
 ## Content rules
 
-`docs/plans/2026-07-14-001-feat-personal-site-content-refresh-plan.md` is the product contract for site copy. Key constraints:
-
-- Facts come from the sibling `my-cv` project (`Ahmed-Alsabbahy-CV-2026.pdf`) plus the LinkedIn Alsabbahy Technology Owner role. Don't invent claims, skills, or seniority.
-- Domain is `ahmed.alsabbahy.com` and public email is `ahmed@alsabbahy.com`; the old `sabbahy.codes` brand must not appear anywhere user-facing.
-- Netguru is the primary current role; Alsabbahy Technology Owner is a separate, concurrent timeline entry; LXT has ended (never "Present").
-- No template placeholders (fake projects, John/Jane Doe testimonials, demo URLs) and no public phone number.
+- Facts come from the current CV (`public/assets/resume.pdf`, from `Staff-Agentic-Ahmed-Alsabbahy.pdf`). Don't invent claims, skills, seniority, or tags a span's CV bullets don't support.
+- Domain is `ahmed.alsabbahy.com` and public email is `ahmed@alsabbahy.com`; the old `sabbahy.codes` brand must not appear anywhere user-facing. The site shows no phone number (the PDF keeps its own contact block).
+- Netguru is the current role (DigitalZone engagement ended Jul 2026; the agreement remains). LXT has ended. There is no Alsabbahy Technology Owner entry; ChartiAI, Khuta, ABMFY, Zillog, n8n Lead-Gen, VORS.AI, and iCarica are part-time side projects, and ChartiAI is client-owned.
+- No template placeholders (fake projects, John/Jane Doe testimonials, demo URLs).

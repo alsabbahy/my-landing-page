@@ -1,30 +1,31 @@
-import dynamic from 'next/dynamic';
 import {FC, memo} from 'react';
 
+import CommandPalette from '../components/CommandPalette';
 import Page from '../components/Layout/Page';
 import About from '../components/Sections/About';
 import Contact from '../components/Sections/Contact';
-import Footer from '../components/Sections/Footer';
 import Hero from '../components/Sections/Hero';
-import Portfolio from '../components/Sections/Portfolio';
-import Resume from '../components/Sections/Resume';
-import Testimonials from '../components/Sections/Testimonials';
+import Skills from '../components/Sections/Skills';
+import TopBar from '../components/Sections/TopBar';
+import Trace from '../components/Sections/Trace';
+import SiteStateProvider from '../components/SiteState';
 import {homePageMeta} from '../data/data';
-
-// eslint-disable-next-line react-memo/require-memo
-const Header = dynamic(() => import('../components/Sections/Header'), {ssr: false});
 
 const Home: FC = memo(() => {
   return (
     <Page {...homePageMeta}>
-      <Header />
-      <Hero />
-      <About />
-      <Resume />
-      <Portfolio />
-      <Testimonials />
-      <Contact />
-      <Footer />
+      <SiteStateProvider>
+        <div id="top" />
+        <TopBar />
+        <main>
+          <Hero />
+          <Trace />
+          <Skills />
+          <About />
+        </main>
+        <Contact />
+        <CommandPalette />
+      </SiteStateProvider>
     </Page>
   );
 });
